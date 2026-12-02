@@ -1,6 +1,6 @@
 // ⚠️ கீழே உள்ள இடத்தில் உங்கள் Web App URL-ஐ ("/exec" என்று முடியும் லிங்க்) பேஸ்ட் செய்யவும்
 const API_URL = "https://script.google.com/macros/s/AKfycbwUY4gPzAh4ng1odcrW-ZG1YmGGQgjTN-zUYw_ZmghNB-PnRvBHXoxRkbp1rv1rzAz1/exec";
-const MERCHANT_UPI_ID = "paytm.s24oimm@pty";
+const MERCHANT_UPI_ID = "rashameerasha@okaxis";
 const MERCHANT_NAME = "CMR Meat Shop";
 // அடிப்படை கட் கைடு & ஆப்ஷன்கள் (விலை மற்றும் ஸ்டாக் Google Sheet-லிருந்து வரும்)
 const itemConfigs = {

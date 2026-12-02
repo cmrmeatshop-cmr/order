@@ -179,3 +179,27 @@ button:hover {
 .hidden {
   display: none !important;
 }
+.pay-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #1a73e8;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.pay-btn:hover {
+  background: #1558b0;
+}
+
+.upi-note {
+  font-size: 12px;
+  color: #444;
+  margin-top: 8px;
+  text-align: center;
+}

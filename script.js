@@ -1,6 +1,7 @@
 // ⚠️ கீழே உள்ள இடத்தில் உங்கள் Web App URL-ஐ ("/exec" என்று முடியும் லிங்க்) பேஸ்ட் செய்யவும்
 const API_URL = "https://script.google.com/macros/s/AKfycbwUY4gPzAh4ng1odcrW-ZG1YmGGQgjTN-zUYw_ZmghNB-PnRvBHXoxRkbp1rv1rzAz1/exec";
-
+const MERCHANT_UPI_ID = "rashameerasha@okaxis";
+const MERCHANT_NAME = "CMR Meat Shop";
 // அடிப்படை கட் கைடு & ஆப்ஷன்கள் (விலை மற்றும் ஸ்டாக் Google Sheet-லிருந்து வரும்)
 const itemConfigs = {
   biryani:  { unit: "kg", step: 0.25, guide: "நல்லி இல்லாத பெரிய துண்டுகள்" },
@@ -175,14 +176,19 @@ orderForm.addEventListener("submit", async (e) => {
     const result = await res.json();
 
     if (result.status === "success") {
+      const upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${total}&cu=INR&tn=${encodeURIComponent("Order " + token)}`;
+
       orderResultEl.innerHTML = `
-        <h3>✅ ஆர்டர் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!</h3>
+        <h3>✅ ஆர்டர் பதிவு செய்யப்பட்டது!</h3>
         <p><strong>டோக்கன் எண்:</strong> ${token}</p>
         <p><strong>பெயர்:</strong> ${name} (${phone})</p>
         <p><strong>பிக்கப் நேரம்:</strong> ${slot}</p>
         <hr style="margin: 8px 0;">
         <p>${selectedItems.join("<br>")}</p>
-        <p style="margin-top: 8px;"><strong>மொத்த தொகை: ₹${total}</strong></p>
+        <p style="margin-top: 8px; font-size: 18px;"><strong>மொத்த தொகை: ₹${total}</strong></p>
+        
+        <a href="${upiLink}" class="pay-btn">💳 ₹${total} செலுத்தவும் (GPay / UPI)</a>
+        <p class="upi-note">பட்டனை கிளிக் செய்து பணம் செலுத்தவும். பணம் வந்ததும் ஆர்டர் கன்ஃபார்ம் ஆகும்.</p>
       `;
       orderResultEl.classList.remove("hidden");
       orderResultEl.scrollIntoView({ behavior: "smooth" });

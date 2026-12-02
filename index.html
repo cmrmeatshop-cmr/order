@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMR Meat Shop - Online Pre-Order</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CMR Meat Shop</h1>
+      <p>Fresh Beef & Buffalo Meat • Pre-Order</p>
+    </header>
+
+    <form id="orderForm" novalidate>
+      <!-- Customer Details -->
+      <section class="card">
+        <h2>1. உங்கள் விவரங்கள்</h2>
+        <div class="form-group">
+          <label for="custName">பெயர் *</label>
+          <input type="text" id="custName" placeholder="உங்கள் பெயர்" required />
+        </div>
+        <div class="form-group">
+          <label for="custPhone">மொபைல் நம்பர் *</label>
+          <input type="tel" id="custPhone" placeholder="10 இலக்க நம்பர்" required />
+          <small id="phoneError" class="error-msg hidden">தவறான நம்பர்! சரியாக 10 இலக்க மொபைல் நம்பரை உள்ளிடவும்.</small>
+        </div>
+        <div class="form-group">
+          <label for="pickupSlot">பிக்கப் நேரம் (Pickup Slot) *</label>
+          <select id="pickupSlot" required>
+            <option value="">நேரத்தைத் தேர்ந்தெடுக்கவும்</option>
+                        <option value="05:00 AM - 06:00 AM">05:00 AM - 06:00 AM</option>
+
+                        <option value="06:00 AM - 07:00 AM">06:00 AM - 07:00 AM</option>
+
+            <option value="07:00 AM - 08:00 AM">07:00 AM - 08:00 AM</option>
+            <option value="08:00 AM - 09:00 AM">08:00 AM - 09:00 AM</option>
+            <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+            <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+            <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+            <option value="12:00 PM - 01:00 PM">12:00 PM - 01:00 PM</option>
+            <option value="01:00 PM - 02:00 PM">01:00 PM - 02:00 PM</option>
+            <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+            <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section class="card">
+        <h2>2. கறி வகைகள் & அளவு</h2>
+        <p class="hint">தேவையான அளவை கிலோவில் (எ.கா: 0.5, 1, 2.5, 10) டைப் செய்யவும்.</p>
+        <div id="menuList"></div>
+      </section>
+
+      <!-- Total & Submit -->
+      <section class="card summary-card">
+        <div class="total-row">
+          <span>மொத்த தொகை:</span>
+          <span id="grandTotal">₹0</span>
+        </div>
+        <button type="submit" id="submitBtn">ஆர்டர் கன்ஃபார்ம் செய்</button>
+      </section>
+    </form>
+
+    <!-- Order Confirmation Output -->
+    <div id="orderResult" class="card result-box hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
